@@ -1,0 +1,4 @@
+/* Tailwind CSS 4 theme and utilities only: the preflight (base) layer is left out so that it does not reset Vuetify. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) important;

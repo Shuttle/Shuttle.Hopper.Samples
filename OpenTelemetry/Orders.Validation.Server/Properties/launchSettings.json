@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Orders.Validation.Server": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "CONFIGURATION_FOLDER": "."
+      }
+    }
+  }
+}

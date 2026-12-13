@@ -1,7 +1,6 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path="kafka.cmd" />
-    <File Path="LICENSE" />
     <File Path="README.md" />
   </Folder>
   <Project Path="Client/Client.csproj" />

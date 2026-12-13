@@ -1,0 +1,27 @@
+[
+  {
+    "Name": "Orders (web-api + servers)",
+    "Projects": [
+      {
+        "Path": "Orders.WebApi\\Orders.WebApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "Orders.Validation.Server\\Orders.Validation.Server.csproj",
+        "Action": "Start",
+        "DebugTarget": "Orders.Validation.Server"
+      },
+      {
+        "Path": "Orders.Payment.Server\\Orders.Payment.Server.csproj",
+        "Action": "Start",
+        "DebugTarget": "Orders.Payment.Server"
+      },
+      {
+        "Path": "Orders.Shipping.Server\\Orders.Shipping.Server.csproj",
+        "Action": "Start",
+        "DebugTarget": "Orders.Shipping.Server"
+      }
+    ]
+  }
+]

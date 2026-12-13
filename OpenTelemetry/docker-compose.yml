@@ -1,0 +1,31 @@
+name: hopper-opentelemetry-sample
+
+services:
+  # Grafana LGTM: Loki (logs), Grafana (UI), Tempo (traces), Mimir/Prometheus (metrics) and an OpenTelemetry
+  # Collector that receives OTLP on 4317 (gRPC) / 4318 (HTTP) and forwards each signal to its backend.
+  lgtm:
+    image: grafana/otel-lgtm:latest
+    container_name: hopper-otel-lgtm
+    ports:
+      - "3300:3000"   # Grafana (http://localhost:3300)
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+    volumes:
+      - lgtm-data:/data
+
+  # Azure Storage emulator; only the queue service is used by the Hopper transport.  Opt-in, since Azurite is often
+  # already running locally: `docker compose --profile azurite up -d`.
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    profiles:
+      - azurite
+    container_name: hopper-otel-azurite
+    command: azurite-queue --queueHost 0.0.0.0 --queuePort 10001 --skipApiVersionCheck --loose
+    ports:
+      - "10001:10001"
+
+volumes:
+  lgtm-data:

@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Orders (web-api + servers)" type="CompoundRunConfigurationType">
+    <toRun name="Orders.WebApi: http" type="LaunchSettings" />
+    <toRun name="Orders.Validation.Server: Orders.Validation.Server" type="LaunchSettings" />
+    <toRun name="Orders.Payment.Server: Orders.Payment.Server" type="LaunchSettings" />
+    <toRun name="Orders.Shipping.Server: Orders.Shipping.Server" type="LaunchSettings" />
+    <method v="2" />
+  </configuration>
+</component>

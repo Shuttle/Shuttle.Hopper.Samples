@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Hopper message contracts only; this project deliberately carries no references. -->
+
+</Project>

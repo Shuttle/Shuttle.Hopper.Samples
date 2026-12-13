@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Orders.Shipping.Server": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "CONFIGURATION_FOLDER": "."
+      }
+    }
+  }
+}

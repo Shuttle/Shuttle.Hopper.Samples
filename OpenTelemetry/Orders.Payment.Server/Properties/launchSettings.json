@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Orders.Payment.Server": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "CONFIGURATION_FOLDER": "."
+      }
+    }
+  }
+}

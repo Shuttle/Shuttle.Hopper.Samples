@@ -1,0 +1,32 @@
+{
+  "name": "orders-vue",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --port 3020",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "preview": "vite preview",
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "axios": "^1.19.0",
+    "vue": "^3.5.35",
+    "vuetify": "^4.1.8"
+  },
+  "devDependencies": {
+    "@mdi/js": "^7.4.47",
+    "@tsconfig/node22": "^22.0.0",
+    "@types/node": "^26.2.0",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/tsconfig": "^0.9.1",
+    "npm-run-all2": "^8.0.4",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^6.0.3",
+    "vite": "8.0.14",
+    "vite-plugin-vuetify": "^2.0.3",
+    "vue-tsc": "^3.3.9"
+  }
+}
