@@ -2,9 +2,9 @@
   <Folder Name="/Solution Items/">
     <File Path="Directory.Build.props" />
     <File Path="docker-compose.yml" />
+    <File Path="get-transport.ps1" />
     <File Path="README.md" />
-    <File Path="settings/rabbitmq/settings.json" />
+    <File Path="settings/RabbitMQ/settings.json" />
   </Folder>
   <Project Path="Endpoint/Endpoint.csproj" />
-  <Project Path="Transports.RabbitMQ/Transports.RabbitMQ.csproj" />
 </Solution>

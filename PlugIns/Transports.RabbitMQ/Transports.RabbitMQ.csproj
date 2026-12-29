@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <!-- Contains no code; publishing it gathers the transport and all its dependencies into a plugin folder. -->
-
-  <ItemGroup>
-    <PackageReference Include="Shuttle.Hopper.RabbitMQ" Version="$(HopperVersion)" />
-  </ItemGroup>
-
-</Project>
