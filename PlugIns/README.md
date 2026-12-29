@@ -6,7 +6,7 @@ Demonstrates [Shuttle.Hopper.Plugins](https://www.nuget.org/packages/Shuttle.Hop
 | --- | --- |
 | `Endpoint` | The console application. It references only `Shuttle.Hopper.Plugins`. |
 | `get-transport.ps1` | Downloads a transport package, and all its dependencies, into a plugin folder. |
-| `settings/RabbitMQ/settings.json` | Activates and configures the `RabbitMQ` plugin. |
+| `Endpoint/Shuttle.Hopper.RabbitMQ.settings.json` | Activates and configures the `RabbitMQ` plugin. |
 | `transports/RabbitMQ` | The plugin; created in step 2 and not under source control. |
 
 ## Prerequisites
@@ -51,8 +51,8 @@ hello
 
 ## Things to try
 
-- Remove the `transports/RabbitMQ` folder, or rename `settings/RabbitMQ/settings.json`, and run the endpoint to see how a missing plugin is reported.
-- Override a value in `settings.json` using the endpoint's own configuration, such as an environment variable or, as follows, a command-line argument:
+- Remove the `transports/RabbitMQ` folder, or rename `Endpoint/Shuttle.Hopper.RabbitMQ.settings.json`, and run the endpoint to see how a missing plugin is reported.
+- Override a value in the settings file using the endpoint's own configuration, such as an environment variable or, as follows, a command-line argument:
 
   ```bash
   dotnet run --project Endpoint -- --Shuttle:Hopper:Transports:RabbitMQ:Options:local:Password=incorrect

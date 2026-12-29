@@ -22,7 +22,6 @@ internal class Program
             .UseTransportPlugins(builder.Configuration, options =>
             {
                 options.PluginFolder = builder.Configuration["PluginFolder"]!;
-                options.SettingsFolder = builder.Configuration["SettingsFolder"]!;
             });
 
         using var host = builder.Build();

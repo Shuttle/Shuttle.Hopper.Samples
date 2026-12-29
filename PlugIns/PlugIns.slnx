@@ -4,7 +4,6 @@
     <File Path="docker-compose.yml" />
     <File Path="get-transport.ps1" />
     <File Path="README.md" />
-    <File Path="settings/RabbitMQ/settings.json" />
   </Folder>
   <Project Path="Endpoint/Endpoint.csproj" />
 </Solution>
