@@ -1,11 +1,10 @@
 <#
 .SYNOPSIS
-    Downloads Shuttle.Hopper transport packages, including all their dependencies, into plugin folders.
+    Downloads plugin packages, including all their dependencies, into plugin folders.
 
 .DESCRIPTION
     Each package is placed in a sub-folder of the output folder, which can be used as the `PluginFolder` of
-    Shuttle.Hopper.Plugins. The sub-folder has the name of the package without the `Shuttle.Hopper.` prefix, and is
-    replaced when it already exists.
+    Shuttle.Plugins. The sub-folder has the name of the package, and is replaced when it already exists.
 
     The script is intended for use when an application is packaged or deployed, e.g. in a CI/CD pipeline. It requires the
     .NET SDK and access to the NuGet sources; the application itself requires neither.
@@ -14,10 +13,10 @@
     One or more package names, e.g. Shuttle.Hopper.RabbitMQ.
 
 .PARAMETER Version
-    The exact version of the packages. A NuGet version range or floating version may also be used.
+    The exact version of the packages. Run the script again for packages that have another version. A NuGet version range or floating version may also be used.
 
 .PARAMETER OutputFolder
-    The folder that contains the plugin folders; defaults to `transports` in the current folder.
+    The folder that contains the plugin folders; defaults to `plugins` in the current folder.
 
 .PARAMETER Runtime
     Only includes the files for the given runtime identifier, e.g. linux-x64. The files for all platforms are included
@@ -30,16 +29,16 @@
     The target framework of the application; defaults to net10.0.
 
 .EXAMPLE
-    ./get-transport.ps1 -Package Shuttle.Hopper.RabbitMQ -Version 24.0.0
+    ./get-plugin.ps1 -Package Shuttle.Hopper.RabbitMQ -Version 24.0.0
 
 .EXAMPLE
-    ./get-transport.ps1 -Package Shuttle.Hopper.RabbitMQ,Shuttle.Hopper.Kafka -Version 24.0.0 -OutputFolder ./deployment/transports -Runtime linux-x64
+    ./get-plugin.ps1 -Package Shuttle.Hopper.RabbitMQ,Shuttle.Hopper.Kafka -Version 24.0.0 -OutputFolder ./deployment/plugins -Runtime linux-x64
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)][string[]]$Package,
     [Parameter(Mandatory = $true)][string]$Version,
-    [string]$OutputFolder = 'transports',
+    [string]$OutputFolder = 'plugins',
     [string]$Runtime,
     [string[]]$Source,
     [string]$Framework = 'net10.0'
@@ -65,13 +64,12 @@ foreach ($name in $packages) {
 $versionRange = if ($Version -match '[*,\[\]()]') { $Version } else { "[$Version]" }
 
 $outputPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputFolder)
-$workPath = Join-Path $outputPath ".get-transport-$([Guid]::NewGuid().ToString('N'))"
+$workPath = Join-Path $outputPath ".get-plugin-$([Guid]::NewGuid().ToString('N'))"
 
 try {
     foreach ($name in $packages) {
-        $pluginName = $name -replace '^Shuttle\.Hopper\.', ''
-        $pluginPath = Join-Path $outputPath $pluginName
-        $projectPath = Join-Path $workPath $pluginName
+        $pluginPath = Join-Path $outputPath $name
+        $projectPath = Join-Path $workPath $name
         $publishPath = Join-Path $projectPath 'publish'
 
         if ((Test-Path -LiteralPath $pluginPath) -and
@@ -89,7 +87,7 @@ try {
             Set-Content -LiteralPath (Join-Path $projectPath $file) -Value '<Project />'
         }
 
-        Set-Content -LiteralPath (Join-Path $projectPath 'TransportPlugin.csproj') -Value @"
+        Set-Content -LiteralPath (Join-Path $projectPath 'Plugin.csproj') -Value @"
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>$(ConvertTo-Xml $Framework)</TargetFramework>
@@ -102,7 +100,7 @@ try {
 </Project>
 "@
 
-        $arguments = @('publish', (Join-Path $projectPath 'TransportPlugin.csproj'), '--configuration', 'Release', '--output', $publishPath, '--nologo', '--verbosity', 'quiet')
+        $arguments = @('publish', (Join-Path $projectPath 'Plugin.csproj'), '--configuration', 'Release', '--output', $publishPath, '--nologo', '--verbosity', 'quiet')
 
         if ($Runtime) {
             $arguments += @('--runtime', $Runtime, '--self-contained', 'false')

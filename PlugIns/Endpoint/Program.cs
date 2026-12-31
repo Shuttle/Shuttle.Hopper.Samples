@@ -2,7 +2,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Shuttle.Hopper;
-using Shuttle.Hopper.Plugins;
+using Shuttle.Plugins;
 
 namespace Endpoint;
 
@@ -17,18 +17,18 @@ internal class Program
         });
 
         builder.Services
-            .AddHopper(options => builder.Configuration.GetSection(HopperOptions.SectionName).Bind(options))
-            .AddMessageHandlersFrom(typeof(Program).Assembly)
-            .UseTransportPlugins(builder.Configuration, options =>
+            .AddPlugins(builder.Configuration, options =>
             {
                 options.PluginFolder = builder.Configuration["PluginFolder"]!;
-            });
+            })
+            .AddHopper(options => builder.Configuration.GetSection(HopperOptions.SectionName).Bind(options))
+            .AddMessageHandlersFrom(typeof(Program).Assembly);
 
         using var host = builder.Build();
 
-        foreach (var plugin in host.Services.GetServices<TransportPluginRegistration>())
+        foreach (var plugin in host.Services.GetServices<PluginRegistration>())
         {
-            Console.WriteLine($"[plugin] : name = '{plugin.Name}' / scheme = '{plugin.Scheme}' / configurations = '{string.Join(", ", plugin.ConfigurationNames)}'");
+            Console.WriteLine($"[plugin] : name = '{plugin.Name}' / version = '{plugin.Version}'");
         }
 
         await host.StartAsync();
